@@ -5,7 +5,7 @@ const form = document.getElementById('booking-form');
 const stylistInput = document.getElementById('stylist');
 const dateInput = document.getElementById('date');
 const timeInput = document.getElementById('time');
-const message = document.getElementById('booking-message');
+const confirmation = document.getElementById('booking-confirmation');
 
 const STORAGE_KEY = 'bookings';
 
@@ -79,6 +79,42 @@ function updateTimes() {
   timeInput.disabled = false;
 }
 
+// SCRUM-11: clear confirmation with all booking details.
+function showConfirmation(booking) {
+  const [year, month, day] = booking.date.split('-');
+  const rows = [
+    ['Service', booking.service],
+    ['Stylist', booking.stylist],
+    ['Date', `${day}.${month}.${year}`],
+    ['Time', booking.time],
+    ['Name', booking.name],
+    ['Phone', booking.phone],
+    ['Email', booking.email],
+  ];
+
+  confirmation.innerHTML = '';
+
+  const title = document.createElement('h3');
+  title.textContent = '✓ Booking confirmed!';
+  confirmation.append(title);
+
+  const list = document.createElement('dl');
+  rows.forEach(([label, value]) => {
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    const dd = document.createElement('dd');
+    dd.textContent = value;
+    list.append(dt, dd);
+  });
+  confirmation.append(list);
+
+  const note = document.createElement('p');
+  note.textContent = 'See you then! If you need to change your booking, please call us.';
+  confirmation.append(note);
+
+  confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const booking = Object.fromEntries(new FormData(form));
@@ -87,11 +123,7 @@ form.addEventListener('submit', (event) => {
   bookings.push(booking);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
 
-  message.textContent =
-    `Thank you ${booking.name}! ${booking.service} with ${booking.stylist} ` +
-    `is booked for ${booking.date} at ${booking.time}. ` +
-    `We will contact you at ${booking.email} or ${booking.phone} if needed.`;
-
+  showConfirmation(booking);
   form.reset();
   updateTimes();
 });

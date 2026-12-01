@@ -217,9 +217,38 @@ a:hover {
   background: var(--color-accent-dark);
 }
 
-.booking-message {
-  font-weight: 600;
+.booking-confirmation:not(:empty) {
+  max-width: 400px;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--color-white);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.booking-confirmation h3 {
+  margin: 0 0 0.75rem;
   color: var(--color-accent);
+}
+
+.booking-confirmation dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.booking-confirmation dt {
+  font-weight: 600;
+}
+
+.booking-confirmation dd {
+  margin: 0;
+}
+
+.booking-confirmation p {
+  margin: 0;
+  color: var(--color-muted);
 }
 
 /* ===== Opening hours ===== */

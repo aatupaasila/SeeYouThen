@@ -89,7 +89,8 @@ form.addEventListener('submit', (event) => {
 
   message.textContent =
     `Thank you ${booking.name}! ${booking.service} with ${booking.stylist} ` +
-    `is booked for ${booking.date} at ${booking.time}.`;
+    `is booked for ${booking.date} at ${booking.time}. ` +
+    `We will contact you at ${booking.email} or ${booking.phone} if needed.`;
 
   form.reset();
   updateTimes();

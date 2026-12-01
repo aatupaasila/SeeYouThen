@@ -182,6 +182,46 @@ a:hover {
   color: var(--color-accent);
 }
 
+/* ===== Booking ===== */
+.booking-form {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 400px;
+}
+
+.booking-form label {
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form button {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #d9cfc6;
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.booking-form button {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-accent);
+  border: none;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  background: var(--color-accent-dark);
+}
+
+.booking-message {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
 /* ===== Opening hours ===== */
 .hours-table {
   border-collapse: collapse;

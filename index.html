@@ -16,6 +16,7 @@
       <nav aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="#services">Services</a></li>
+          <li><a href="#booking">Book</a></li>
           <li><a href="#hours">Opening hours</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -71,8 +72,49 @@
       </div>
     </section>
 
+    <!-- User story SCRUM-9: book a service, stylist and free time slot -->
+    <section id="booking" class="section section-alt" aria-labelledby="booking-title">
+      <div class="container">
+        <h2 id="booking-title">Book an appointment</h2>
+        <form id="booking-form" class="booking-form">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+            <option>Women's haircut</option>
+            <option>Men's haircut</option>
+            <option>Children's haircut</option>
+            <option>Hair colouring</option>
+            <option>Highlights</option>
+            <option>Beard trim</option>
+          </select>
+
+          <label for="stylist">Stylist</label>
+          <select id="stylist" name="stylist" required>
+            <option value="">Choose a stylist</option>
+            <option>Anna</option>
+            <option>Mikko</option>
+            <option>Laura</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+
+          <label for="time">Free time</label>
+          <select id="time" name="time" required disabled>
+            <option value="">Choose stylist and date first</option>
+          </select>
+
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+
+          <button type="submit">Book</button>
+        </form>
+        <p id="booking-message" class="booking-message" role="status"></p>
+      </div>
+    </section>
+
     <!-- User story: opening hours -->
-    <section id="hours" class="section section-alt" aria-labelledby="hours-title">
+    <section id="hours" class="section" aria-labelledby="hours-title">
       <div class="container">
         <h2 id="hours-title">Opening hours</h2>
         <table class="hours-table">
@@ -109,5 +151,6 @@
       </p>
     </div>
   </footer>
+  <script src="js/booking.js"></script>
 </body>
 </html>

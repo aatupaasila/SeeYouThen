@@ -137,6 +137,24 @@ a:hover {
   color: var(--color-muted);
 }
 
+/* SCRUM-22: Book now button */
+.button {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-white);
+  background: var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.button:hover {
+  color: var(--color-white);
+  background: var(--color-accent-dark);
+}
+
 /* ===== Sections ===== */
 .section {
   padding: 3rem 0;

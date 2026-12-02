@@ -262,6 +262,17 @@ main section[id] {
   background: var(--color-accent-dark);
 }
 
+/* SCRUM-25: star that marks a required field */
+.required {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.required-note {
+  margin: 0;
+  color: var(--color-muted);
+}
+
 /* SCRUM-24: error messages for missing or invalid information */
 .field-error {
   margin: 0;

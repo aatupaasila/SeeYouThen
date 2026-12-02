@@ -262,6 +262,22 @@ main section[id] {
   background: var(--color-accent-dark);
 }
 
+/* SCRUM-24: error messages for missing or invalid information */
+.field-error {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.booking-form [aria-invalid="true"] {
+  border: 2px solid #b3261e;
+}
+
 .booking-confirmation:not(:empty) {
   max-width: 400px;
   margin-top: 1.5rem;

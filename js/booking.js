@@ -115,8 +115,75 @@ function showConfirmation(booking) {
   confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// SCRUM-24: clear error messages when required information is missing.
+const ERROR_MESSAGES = {
+  service: 'Please choose a service.',
+  stylist: 'Please choose a stylist.',
+  date: 'Please choose a date.',
+  time: 'Please choose a free time.',
+  name: 'Please enter your name.',
+  phone: 'Please enter your phone number.',
+  email: 'Please enter your email address.',
+};
+
+function setError(field, message) {
+  const error = document.getElementById(`${field.id}-error`);
+  error.textContent = message;
+  if (message) {
+    field.setAttribute('aria-invalid', 'true');
+  } else {
+    field.removeAttribute('aria-invalid');
+  }
+}
+
+function getErrorMessage(field) {
+  const value = field.value.trim();
+  if (!value) return ERROR_MESSAGES[field.id];
+  if (field.type === 'date' && !field.checkValidity()) {
+    return 'Please choose today or a later date.';
+  }
+  if (field.type === 'email' && !field.checkValidity()) {
+    return 'Please enter a valid email address, for example name@example.com.';
+  }
+  if (field.type === 'tel' && !/^\+?[\d\s-]{6,}$/.test(value)) {
+    return 'Please enter a valid phone number, for example 040 123 4567.';
+  }
+  return '';
+}
+
+// Returns true when every field is filled in correctly.
+function validateForm() {
+  let firstInvalid = null;
+  Object.keys(ERROR_MESSAGES).forEach((id) => {
+    const field = document.getElementById(id);
+    const message = getErrorMessage(field);
+    setError(field, message);
+    if (message && !firstInvalid) firstInvalid = field;
+  });
+
+  if (firstInvalid) {
+    // The time list is disabled until stylist and date are chosen, so it
+    // cannot take focus; move focus to the stylist or date field instead.
+    if (firstInvalid.disabled) firstInvalid = stylistInput.value ? dateInput : stylistInput;
+    firstInvalid.focus();
+    return false;
+  }
+  return true;
+}
+
+// Remove a field's error as soon as the customer fixes it.
+Object.keys(ERROR_MESSAGES).forEach((id) => {
+  const field = document.getElementById(id);
+  const clearIfValid = () => {
+    if (field.hasAttribute('aria-invalid') && !getErrorMessage(field)) setError(field, '');
+  };
+  field.addEventListener('input', clearIfValid);
+  field.addEventListener('change', clearIfValid);
+});
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (!validateForm()) return;
   const booking = Object.fromEntries(new FormData(form));
 
   const bookings = getBookings();

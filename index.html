@@ -78,9 +78,10 @@
     <section id="booking" class="section section-alt" aria-labelledby="booking-title">
       <div class="container">
         <h2 id="booking-title">Book an appointment</h2>
-        <form id="booking-form" class="booking-form">
+        <!-- SCRUM-24: novalidate = the form shows its own error messages below each field -->
+        <form id="booking-form" class="booking-form" novalidate>
           <label for="service">Service</label>
-          <select id="service" name="service" required>
+          <select id="service" name="service" required aria-describedby="service-error">
             <option value="">Choose a service</option>
             <option>Women's haircut</option>
             <option>Men's haircut</option>
@@ -89,31 +90,38 @@
             <option>Highlights</option>
             <option>Beard trim</option>
           </select>
+          <p class="field-error" id="service-error"></p>
 
           <label for="stylist">Stylist</label>
-          <select id="stylist" name="stylist" required>
+          <select id="stylist" name="stylist" required aria-describedby="stylist-error">
             <option value="">Choose a stylist</option>
             <option>Anna</option>
             <option>Mikko</option>
             <option>Laura</option>
           </select>
+          <p class="field-error" id="stylist-error"></p>
 
           <label for="date">Date</label>
-          <input type="date" id="date" name="date" required>
+          <input type="date" id="date" name="date" required aria-describedby="date-error">
+          <p class="field-error" id="date-error"></p>
 
           <label for="time">Free time</label>
-          <select id="time" name="time" required disabled>
+          <select id="time" name="time" required disabled aria-describedby="time-error">
             <option value="">Choose stylist and date first</option>
           </select>
+          <p class="field-error" id="time-error"></p>
 
           <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
 
           <label for="phone">Phone number</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error">
+          <p class="field-error" id="phone-error"></p>
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
 
           <button type="submit">Book</button>
         </form>

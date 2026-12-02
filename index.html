@@ -6,6 +6,12 @@
   <meta name="description" content="Salon Aurora hair salon - services, opening hours and contact information.">
   <title>Salon Aurora | Hair Salon</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- SCRUM-27: apply the saved (or system) theme before the page is drawn, so it does not flash -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,6 +27,10 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <!-- SCRUM-27: light / dark mode switch -->
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+        <span aria-hidden="true">&#9790;</span> Dark mode
+      </button>
     </div>
   </header>
 
@@ -169,6 +179,7 @@
       </p>
     </div>
   </footer>
+  <script src="js/theme.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/booking.js"></script>
 </body>

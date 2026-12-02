@@ -19,6 +19,26 @@
   --font-heading: Georgia, "Times New Roman", serif;
   --radius: 12px;
   --max-width: 1000px;
+  color-scheme: light;
+}
+
+/* SCRUM-27: dark mode. Only the colour variables change. */
+[data-theme="dark"] {
+  --color-bg: #1c1719;
+  --color-bg-alt: #262022;
+  --color-surface: #2f282b;
+  --color-text: #f3ece9;
+  --color-muted: #c9bcc0;
+  --color-accent: #e89bb0;
+  --color-accent-dark: #f3bccb;
+  --color-on-accent: #2d1a20;
+  --color-border: #4a3f43;
+  --color-error: #ff8a80;
+  --color-footer-bg: #121012;
+  --color-footer-text: #f3ece9;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark; /* dark date picker, scrollbars etc. */
 }
 
 *,
@@ -161,6 +181,23 @@ main section[id] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
+}
+
+/* SCRUM-27: light / dark mode switch */
+.theme-toggle {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
 }
 
 /* ===== Hero ===== */

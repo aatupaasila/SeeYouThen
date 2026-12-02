@@ -403,6 +403,58 @@ main section[id] {
   color: var(--color-muted);
 }
 
+/* ===== Stylist view (SCRUM-12) ===== */
+.view-toggle {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.view-toggle:hover {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.stylist-filter {
+  margin: 0 0 1.5rem 0.5rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.bookings-table thead th {
+  background: var(--color-bg-alt);
+}
+
 /* ===== Opening hours ===== */
 .hours-table {
   border-collapse: collapse;

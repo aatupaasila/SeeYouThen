@@ -19,7 +19,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">Salon Aurora</a>
-      <nav aria-label="Main navigation">
+      <nav id="customer-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="#services">Services</a></li>
           <li><a href="#booking">Book</a></li>
@@ -31,10 +31,13 @@
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
         <span aria-hidden="true">&#9790;</span> Dark mode
       </button>
+      <!-- SCRUM-12: switch between customer and stylist view -->
+      <button id="view-toggle" class="view-toggle" type="button">Stylist view</button>
     </div>
   </header>
 
   <main id="main">
+    <div id="customer-view">
     <!-- User story: company name on the homepage -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
@@ -168,6 +171,41 @@
         </address>
       </div>
     </section>
+    </div>
+
+    <!-- User story SCRUM-12: stylist sees a list of bookings -->
+    <div id="stylist-view" hidden>
+      <section class="section" aria-labelledby="stylist-title">
+        <div class="container">
+          <h2 id="stylist-title">Bookings</h2>
+          <label for="stylist-filter">Show bookings for</label>
+          <select id="stylist-filter" class="stylist-filter">
+            <option value="">All stylists</option>
+            <option>Anna</option>
+            <option>Mikko</option>
+            <option>Laura</option>
+          </select>
+
+          <div class="table-wrapper">
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Stylist</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Email</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+          <p id="no-bookings" hidden>No bookings yet.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -182,5 +220,6 @@
   <script src="js/theme.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/booking.js"></script>
+  <script src="js/stylist.js"></script>
 </body>
 </html>
